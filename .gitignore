@@ -1,0 +1,10 @@
+build/
+install/
+log/
+
+.vscode/
+.devcontainer/
+
+*.log
+*.tmp
+*.cache

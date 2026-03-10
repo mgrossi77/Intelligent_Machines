@@ -1,0 +1,20 @@
+services:
+  ros2_docker:
+    build:
+      context: .
+      dockerfile: Dockerfile.master_ros2
+      args:
+        docker_user_name: "ros"
+        ros_ws: "master_ros2_ws"
+        UID: "1000"
+        GID: "1000"
+    image: ros2_urdf:v0.1
+    container_name: ros2_urdf
+    volumes:
+      - ../:/home/ros/master_ros2_ws/Chapter04:rw
+    command: bash
+    stdin_open: true
+    tty: true
+    # Windows-compatible configuration
+    environment:
+      - RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
